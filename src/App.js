@@ -31,41 +31,59 @@ const labs = [
 
 function HomePage() {
   return (
-    <div style={{ padding: '40px 20px', maxWidth: 1200, margin: '0 auto' }}>
-      <h1 style={{ textAlign: 'center', fontSize: '2.5rem', marginBottom: 10, color: '#2c3e50' }}>
-        React Labs Collection
-      </h1>
-      <p style={{ textAlign: 'center', color: '#7f8c8d', marginBottom: 40, fontSize: '1.1rem' }}>
-        12 React Mini-Projects — Click any card to explore
-      </p>
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-        gap: 20
-      }}>
+    <div className="home-container">
+      <header className="home-hero">
+        <p className="home-kicker">Frontend Practice Workspace</p>
+        <h1 className="home-title">React Labs Collection</h1>
+        <p className="home-subtitle">12 mini-projects with routing, state, forms, and reusable UI patterns.</p>
+      </header>
+      <div className="labs-grid">
         {labs.map((lab) => (
-          <Link to={lab.path} key={lab.path} style={{ textDecoration: 'none' }}>
-            <div className="lab-card" style={{ borderLeftColor: lab.color }}>
-              <h3 style={{ margin: '0 0 8px', color: lab.color, fontSize: '1.1rem' }}>{lab.name}</h3>
-              <p style={{ margin: 0, color: '#666', fontSize: '0.9rem' }}>{lab.desc}</p>
-            </div>
+          <Link to={lab.path} key={lab.path} className="lab-link" aria-label={lab.name}>
+            <article className="lab-card" style={{ borderTopColor: lab.color }}>
+              <div className="lab-card-top">
+                <span className="lab-badge" style={{ backgroundColor: lab.color }}>{lab.name.split('.')[0]}</span>
+              </div>
+              <h3 className="lab-card-title" style={{ color: lab.color }}>{lab.name.replace(/^\d+\.\s*/, '')}</h3>
+              <p className="lab-card-desc">{lab.desc}</p>
+              <div className="lab-card-cta" aria-hidden="true">
+                Explore lab
+                <span className="lab-card-arrow">→</span>
+              </div>
+            </article>
           </Link>
         ))}
       </div>
+      <section className="home-footer-note" aria-label="Learning outcome">
+        <p>
+          Each lab focuses on practical React patterns you can reuse in larger projects.
+        </p>
+      </section>
     </div>
+  );
+}
+
+function BackIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="back-icon">
+      <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
 function BackButton() {
   return (
-    <Link to="/" className="back-btn">← Back to All Labs</Link>
+    <Link to="/" className="back-btn">
+      <BackIcon />
+      Back to all labs
+    </Link>
   );
 }
 
 function App() {
   return (
     <Router>
-      <div style={{ minHeight: '100vh', background: '#f5f6fa' }}>
+      <div className="app-shell">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/counter" element={<><BackButton /><CounterWithHistory /></>} />
